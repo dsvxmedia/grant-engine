@@ -2,7 +2,9 @@
 
 **The open-source AI grant discovery and writing engine.**
 
-Every nonprofit and small business leaves money on the table because grant research is a full-time job. The SaaS alternatives cost $300–600/month and keep their code closed. Grant Engine is the self-hostable, fully open alternative: it scrapes every major grant source daily, scores opportunities against your organization using semantic matching, and writes tailored applications through a 5-pass AI pipeline.
+Finding the right grant is a research problem before it is a writing problem. Grant Engine organizes discovery, filters opportunities against eligibility and fit, drafts applications through a staged AI workflow, and routes results to a human review queue. Nothing is submitted automatically.
+
+**Status:** Active-development open-source project. The public demo uses fictional organization and application data; its grant listings are sourced from public postings.
 
 [![CI](https://github.com/dsvxmedia/grant-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/dsvxmedia/grant-engine/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -87,23 +89,22 @@ Every nonprofit and small business leaves money on the table because grant resea
 |---------|-------------|------------|-------------|
 | Open source | ✅ MIT | ❌ Closed | ❌ Closed |
 | Self-hostable | ✅ Vercel + Supabase | ❌ SaaS only | ❌ SaaS only |
-| Monthly cost | $0 (+ API usage) | ~$179–499/mo | ~$179–399/mo |
 | 5-pass AI writing pipeline | ✅ | Partial | ❌ |
 | Multi-model QA gate | ✅ | ❌ | ❌ |
 | Federal sources | ✅ Grants.gov, SBIR (SAM.gov API key req'd), Federal Register | ✅ | ✅ |
 | State grant portals | ✅ (expanding) | ✅ | Partial |
 | Custom scraper sources | ✅ Contribute your own | ❌ | ❌ |
-| Humanizer pass (anti-AI-detection) | ✅ | ❌ | ❌ |
+| Readability and editorial pass | ✅ | ❌ | ❌ |
 
-_Competitor pricing and features based on publicly available information as of June 2026._
+_Competitor features based on publicly available information as of June 2026._
 
 ---
 
 ## Screenshots
 
-| Pipeline Kanban | Grant Detail | Review Queue |
-|---|---|---|
-| ![Kanban board showing grants moving through Queued → Drafting → Review stages](https://grant-engine-snowy.vercel.app/og-kanban.png) | ![Grant detail sheet with fit score breakdown and AI-written draft](https://grant-engine-snowy.vercel.app/og-detail.png) | ![Review queue with approve/reject controls](https://grant-engine-snowy.vercel.app/og-review.png) |
+![The review gate: QA scores against a pass line, and nothing moves until a person approves, rejects or requests a revision](docs/screenshots/review-gate.png)
+
+*The review gate in the public demo, with fictional applicant data. Captured 2026-12-18.*
 
 _Screenshots from the [live demo](https://grant-engine-snowy.vercel.app). The demo is read-only: write operations return 423._
 
@@ -113,7 +114,7 @@ _Screenshots from the [live demo](https://grant-engine-snowy.vercel.app). The de
 
 ## Status
 
-**V1 — Active development.** The core pipeline (discovery, matching, writing, QA gate) is implemented and functional. 511+ unit tests passing. The highest-value contribution area is adding new scrapers and writing end-to-end integration tests.
+**V1 — Active development.** The core pipeline (discovery, matching, writing, QA gate) is implemented and functional. 519 unit tests passing on a clean clone (re-run 2026-12-18 at commit `7648619`, unit tests only, no live API or database). The highest-value contribution area is adding new scrapers and writing end-to-end integration tests.
 
 **V2** (planned): Relationship Engine, Win/Loss Learning, Competitive Intelligence, Grant Calendar.
 
@@ -128,7 +129,7 @@ See [ROADMAP.md](ROADMAP.md) for the full feature list and contribution opportun
 | Layer | Technology |
 |-------|-----------|
 | Framework | Next.js 16 App Router, TypeScript |
-| Hosting | Vercel (Cron Jobs, Queues, Blob, 300s functions) |
+| Hosting | Vercel (Cron Jobs, Blob, 300s functions) |
 | Database | Supabase — PostgreSQL + pgvector |
 | Auth | Clerk |
 | AI Writing | Claude Sonnet 4.6 |
