@@ -2,7 +2,7 @@
 
 **The open-source AI grant discovery and writing engine.**
 
-Finding the right grant is a research problem before it is a writing problem. Grant Engine organizes discovery, filters opportunities against eligibility and fit, drafts applications through a staged AI workflow, and routes results to a human review queue. Nothing is submitted automatically.
+Grant research has several separate jobs: deciding which opportunities qualify, comparing them to a profile, preparing a draft and reviewing it. This repository connects those steps into one inspectable workflow. Drafts go to a human review queue; nothing is submitted automatically.
 
 **Status:** Active-development open-source project. The public demo uses fictional organization and application data; its grant listings are sourced from public postings.
 
