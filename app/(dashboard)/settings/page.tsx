@@ -216,8 +216,8 @@ export default function SettingsPage() {
                       <span className="font-medium font-mono text-xs">claude-haiku-4-5</span>
                     </div>
                     <div className="flex items-center justify-between text-sm">
-                      <span className="text-muted-foreground">QA gate model</span>
-                      <span className="font-medium font-mono text-xs">claude-opus-4-7</span>
+                      <span className="text-muted-foreground">QA gate models</span>
+                      <span className="font-medium font-mono text-xs">claude-sonnet-4-6 + claude-haiku-4-5</span>
                     </div>
                   </div>
 
